@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Our Promise Journey 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+/* --- BASE STYLES --- */
+*{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+body{
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background: #000;
+  height: 100vh;
+  width: 100vw;
+  touch-action: manipulation;
+}
+
+.section{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  opacity:0;
+  visibility: hidden;
+  z-index: 1;
+  padding: 20px;
+}
+
+.section.active{
+  opacity:1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 5;
+}
+
+/* --- BACKGROUNDS --- */
+#page1{ background:linear-gradient(135deg,#7f00ff,#e100ff);}
+#page2{ background:linear-gradient(135deg,#43cea2,#185a9d);}
+#page3{ background:linear-gradient(135deg,#ff6a00,#ee0979);}
+#page4{ background:linear-gradient(135deg,#00c6ff,#0072ff);}
+#page5{ background: radial-gradient(circle at center, #0a0f2c, #000814); color:white; }
+#page6{ background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ffdde1, #fbc2eb); color:#fff; }
+#page7{ background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #4a5f7f 100%); }
+#page8{ background: radial-gradient(circle at bottom, #1a1a40, #000010); color: white; }
+#page9{ 
+    background:linear-gradient(-45deg,#ff4e50,#ff6ec7,#ff9a9e,#fad0c4);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+#page10 { background: linear-gradient(to bottom, #87CEEB 0%, #98D8C8 100%); overflow-y: auto; display: flex; }
+#page11 { background:linear-gradient(-45deg,#ffdde1,#ee9ca7,#fbc2eb,#ffd1ff); background-size:400% 400%; animation:bgMove 15s ease infinite; }
+#page12 { background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1); background-size:400% 400%; animation:sunsetMove 15s ease infinite; color: white; text-align: center; }
+#page13 { background:linear-gradient(-45deg,#ff4e50,#ff6ec7,#ff9a9e,#fad0c4,#ffdde1); background-size:400% 400%; animation:bgMove 12s ease infinite; color: white; }
+
+@keyframes bgMove{ 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+@keyframes sunsetMove{ 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+
+/* --- UI COMPONENTS --- */
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  color:white;
+  box-shadow:0 0 30px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 400px;
+}
+
+h1{ font-family:'Great Vibes',cursive; font-size:32px; margin-bottom:15px; }
+p{ margin-bottom: 20px; font-size: 14px; }
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#ff4b6e;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+  margin-top: 10px;
+  min-width: 120px;
+}
+button:active{ transform:scale(0.95); }
+
+/* --- GAME STYLES --- */
+canvas{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius:20px;
+  max-width: 100%;
+  height: auto;
+}
+#gameMessage{
+  position:absolute;
+  top:50%;
+  left: 50%;
+  transform:translate(-50%, -50%);
+  font-size:20px;
+  font-weight:600;
+  color:white;
+  text-align:center;
+  display:none;
+  text-shadow:0 0 15px pink;
+  z-index: 10;
+  width: 90%;
+}
+
+.mobile-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 15px;
+}
+.control-btn {
+    background: rgba(255,255,255,0.3);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    color: white;
+    margin: 0 auto;
+}
+
+/* --- GROWTH STYLES --- */
+.growth-container { text-align: center; width: 100%; max-width: 700px; position: relative; z-index: 10; }
+.intro-text { color: #2d5016; font-size: 1.5rem; font-style: italic; margin-bottom: 30px; line-height: 1.3; }
+.ground { width: 140px; height: 60px; background: linear-gradient(to bottom, #8B4513 0%, #654321 100%); border-radius: 50% 50% 0 0; margin: 0 auto 30px; position: relative; }
+.plant-container { position: relative; height: 160px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 20px; }
+.plant { font-size: 60px; transition: all 1s ease-out; transform-origin: bottom center; position: absolute; bottom: 80px; }
+.plant.stage-0 { font-size: 30px; opacity: 0; transform: scale(0); }
+.plant.stage-1 { opacity: 1; transform: scale(1); animation: grow 1s ease-out; }
+.water-btn { padding: 12px 30px; font-size: 1.2rem; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 50px; border:none; color:white; font-weight:bold; }
+.promise { color: #2d5016; font-size: 1.2rem; font-style: italic; margin: 5px 0; opacity: 0; transition: 1s; }
+.promise.show { opacity: 1; transform: translateY(0); }
+.final-msg-2 { color: #c92a6a; font-size: 1.5rem; font-weight: bold; opacity: 0; margin-top: 15px; }
+.final-msg-2.show { opacity: 1; }
+
+/* --- CONTRACT STYLES --- */
+.contract{ background:white; width:95%; max-width:400px; padding:20px; border-radius:20px; box-shadow:0 0 40px rgba(0,0,0,0.2); text-align:center; }
+.contract h1{ font-size:1.5rem; color:#ff5e9c; }
+.clause{ margin:8px 0; font-size:0.9rem; color:#555; }
+.contract input{ margin-top:15px; padding:12px; width:90%; border-radius:20px; border:1px solid #ddd; text-align:center; font-size:1rem; }
+.signature{ margin-top:15px; font-size:1rem; color:#444; opacity:0; }
+
+/* --- PAGE 12 STYLES --- */
+.title-always{ font-family:'Great Vibes',cursive; font-size:2.8rem; margin-bottom:15px; opacity:0; animation:fadeIn 2s forwards; }
+.text-always{ font-size:1rem; max-width:90%; min-height:100px; margin: 0 auto; }
+.heart-pulse{ font-size:4rem; margin-top:15px; animation:pulse 1.5s infinite; display:none; }
+.final-message-always{ margin-top:20px; font-size:1.1rem; opacity:0; }
+
+.code2-container{ width:95%; max-width:500px; padding:25px; backdrop-filter:blur(15px); background:rgba(255,255,255,0.15); border-radius:25px; }
+.code2-h1{ font-size:38px; text-align: center; }
+.code2-message{ font-size:15px; line-height:1.6; text-align: center; }
+
+@keyframes pulse{ 0%{transform:scale(1);} 50%{transform:scale(1.2);} 100%{transform:scale(1);} }
+@keyframes fadeIn{ to{opacity:1; transform:translateY(0);} }
+@keyframes fall{ 0%{transform:translateY(-50px) rotate(0deg);opacity:1;} 100%{transform:translateY(110vh) rotate(360deg);opacity:0;} }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="section active" id="page1">
+  <div class="card">
+    <h1>Bubu suno naa 💕</h1>
+    <p>Sunoge nahi?</p>
+    <button onclick="startJourney()">Bolo 💋</button>
+  </div>
+</div>
+
+<div class="section" id="page2">
+  <div class="card">
+    <h1>Tumhare Liye Ek Surprise Hai ✨</h1>
+    <button onclick="nextPage(3)">Dikhaoo 💝</button>
+  </div>
+</div>
+
+<div class="section" id="page3">
+  <div class="card">
+    <h1>Happy Promise Day My Pookie! ❤️</h1>
+    <button onclick="nextPage(4)">This is for you 💞</button>
+  </div>
+</div>
+
+<div class="section" id="page4">
+  <div class="card">
+    <h1>Pookie’s Promises 💖</h1>
+    <p>I promise to choose you every single day. 🌹</p>
+    <p>I promise to support your dreams. ✨</p>
+    <p>I promise my every promise starts and ends with you. ❤️</p>
+    <button onclick="nextPage(5)">✨ Let’s Make It Special ✨</button>
+  </div>
+</div>
+
+<div class="section" id="page5">
+    <h1 style="color:white; text-align:center; padding:20px;">Every love story begins with one choice…</h1>
+    <div id="choiceButtons">
+      <button onclick="walkAway()" style="background:transparent; border:1px solid white;">Walk Away</button>
+      <button onclick="stay()" style="background: linear-gradient(45deg, #ff6ec4, #ffb6f9);">Stay</button>
+    </div>
+    <div id="stayMessage" style="margin-top:20px; font-size:1.2rem; color:white; text-align:center;"></div>
+</div>
+
+<div class="section" id="page6">
+    <h1 style="color:white;">The Trust Test 🤍</h1>
+    <p style="color:white;">Promise me to hold my hand even when I’m difficult to handle?</p>
+    <button onclick="makePromise()">🤝 I Promise</button>
+    <div id="hands" style="font-size:3rem; margin-top:20px; opacity:0.3;">🫱 &nbsp;&nbsp; 🫲</div>
+    <div id="promiseText6" style="opacity:0; margin-top:10px; color:white; font-size:1.1rem;">I promise patience. 🌸</div>
+</div>
+
+<div class="section" id="page7">
+  <div class="rain-container" id="rainContainer" style="position: absolute; width: 100%; height: 100%;"></div>
+  <div class="lightning" id="lightning" style="position: absolute; width: 100%; height: 100%;"></div>
+  <div class="card" id="stormContent">
+    <h2 style="font-style:italic; margin-bottom:20px;">"We won't always agree."</h2>
+    <button onclick="resolveStorm()">☔ Protect Us</button>
+  </div>
+  <div id="umbrellaSection" style="text-align:center; z-index:10; color:white; display:none;">
+    <div style="font-size:80px;">☂️</div>
+    <h2 style="font-style:italic; padding:10px;">"I promise to fight for us, not against you."</h2>
+    <div style="background:gold; color:black; padding:8px 15px; border-radius:20px; margin-top:10px; font-weight:bold; display:inline-block; font-size: 14px;">✨ Learning to love you better ✨</div>
+    <br><br>
+    <button onclick="nextPage(8)" style="background:#4A90E2;">📖 Read My Promises</button>
+  </div>
+</div>
+
+<div class="section" id="page8">
+    <div class="moon" id="moon" style="position: absolute; top:20px; right:20px; font-size:40px;">🌙</div>
+    <div class="card" style="background:transparent; box-shadow:none; width: 100%;">
+        <div style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:30px;">“Some promises are meant to be whispered…”</div>
+        <div>
+            <span class="promise-star" onclick="revealMidnightPromise(0,this)" style="font-size:40px; margin:10px;">⭐</span>
+            <span class="promise-star" onclick="revealMidnightPromise(1,this)" style="font-size:40px; margin:10px;">⭐</span>
+            <span class="promise-star" onclick="revealMidnightPromise(2,this)" style="font-size:40px; margin:10px;">⭐</span>
+        </div>
+        <div id="midnightDisplay" style="margin-top:20px; font-size:1.1rem; min-height:40px; color: gold;"></div>
+        <div class="final-message" id="finalMessage" style="opacity: 0; transition: 2s; font-size: 1.2rem;">“And I promise… it’s always you.” 🤍</div>
+        
+        <div id="gameTransition" style="display:none;">
+            <button onclick="nextPage(9)" style="background:#ff4d88; margin-top:20px;">🎮 Play A Game</button>
+        </div>
+    </div>
+</div>
+
+<div class="section" id="page9">
+    <div id="instructionPage" class="card">
+        <h1>How to Play 💖</h1>
+        <p>Tap the arrows to move.<br>Eat 💋 💖 🌸 to grow.<br>Don't hit walls!</p>
+        <button onclick="startGame()">💕 Start Game</button>
+    </div>
+
+    <div id="gameContainer" style="display:none; flex-direction:column; align-items:center; width: 100%;">
+        <div id="scoreDisplay" style="color:white; font-size: 20px; margin-bottom:10px;">Score: 0</div>
+        <div style="position: relative; width: 280px; height: 280px;">
+            <canvas id="gameCanvas" width="280" height="280"></canvas>
+            <div id="gameMessage"></div>
+        </div>
+        
+        <div class="mobile-controls">
+            <div></div><button class="control-btn" onclick="setDir('UP')">↑</button><div></div>
+            <button class="control-btn" onclick="setDir('LEFT')">←</button>
+            <button class="control-btn" onclick="setDir('DOWN')">↓</button>
+            <button class="control-btn" onclick="setDir('RIGHT')">→</button>
+        </div>
+
+        <button id="toGrowthBtn" style="display:none; background:#43cea2; margin-top:15px;" onclick="nextPage(10)">🌱 Let's Grow</button>
+    </div>
+</div>
+
+<div class="section" id="page10">
+    <div class="growth-container">
+        <div class="intro-text">"Love isn't perfect.<br>It grows."</div>
+        <div class="plant-container">
+            <div class="ground"></div>
+            <div class="plant stage-0" id="plant">🌱</div>
+        </div>
+        <div id="promiseContainer"></div>
+        <button class="water-btn" id="waterBtn">💧 Water</button>
+        <div class="final-msg-2" id="finalMsg2">🌳💕 Our Love Tree 💕🌳</div>
+    </div>
+</div>
+
+<div class="section" id="page11">
+    <div class="contract">
+        <h1>Relationship Promise Agreement 💍</h1>
+        <div class="clause">🤍 No ego over love.</div>
+        <div class="clause">💬 Communication over silence.</div>
+        <div class="clause">🤗 Hugs mandatory.</div>
+        <div class="clause">🚫 Leaving not allowed.</div>
+        <input type="text" id="nameInput" placeholder="Type your name">
+        <button onclick="signContract()">Sign with Love 💖</button>
+        <div class="signature" id="signature"></div>
+        <button id="finalSealBtn" style="display:none; background:#ff4b6e; margin-top: 15px;" onclick="nextPage(12)">📜 Seal Forever</button>
+    </div>
+</div>
+
+<div class="section" id="page12">
+    <div class="title-always">Always 💞</div>
+    <div class="text-always" id="typedText"></div>
+    <button id="sealBtn2" style="display:none;" onclick="sealPromiseFinal()">💞 Seal This Promise</button>
+    <div class="heart-pulse" id="bigHeart">💖</div>
+    <div class="final-message-always" id="finalMsgAlways">
+      Happy Promise Day. I choose you. Every day. 💍✨
+      <br><br>
+      <button onclick="nextPage(13)" style="background:#fff; color:#ff4e50; font-weight:bold;">One More Message? 💌</button>
+    </div>
+</div>
+
+<div class="section" id="page13">
+    <div class="code2-container">
+        <h1 class="code2-h1">Happy Promise Day My Love 💖</h1>
+        <div class="code2-message">
+            Today isn’t just about promises… it’s about choosing you — again and again. 💞<br><br>
+            I promise to stand beside you when life feels heavy, to celebrate you when you shine, to love you even on the days when loving feels hard and to be with you forever. 🌸<br>
+            No matter what changes, one thing will never change — my heart choosing you. I love you so much Meri Jaan. ❤️
+        </div>
+    </div>
+</div>
+
+<script>
+const bgMusic = document.getElementById('bgMusic');
+
+function startJourney() {
+    bgMusic.play().catch(e => console.log("Audio enabled."));
+    nextPage(2);
+}
+
+function nextPage(num) {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(s => {
+        s.classList.remove('active');
+        s.style.display = 'none';
+    });
+    
+    const target = document.getElementById('page' + num);
+    target.style.display = 'flex';
+    setTimeout(() => target.classList.add('active'), 50);
+    
+    if(num === 7) startRain();
+    if(num !== 7) stopRain();
+    if(num === 8) initMidnightStars();
+    if(num === 12) startTypingCode2();
+    if(num === 13) startCode2Emojis();
+}
+
+/* Page 5 & 6 */
+function walkAway() { alert("Destiny says: No. 😉"); }
+function stay() {
+    document.getElementById('stayMessage').innerText = "Thank you for choosing us. 💖";
+    createHearts();
+    const btn = document.createElement('button');
+    btn.innerText = "💌 Give Me A Promise";
+    btn.onclick = () => nextPage(6);
+    document.getElementById('page5').appendChild(btn);
+}
+function makePromise() {
+    document.getElementById('hands').style.opacity = "1";
+    document.getElementById('hands').innerHTML = "🤝";
+    document.getElementById('promiseText6').style.opacity = "1";
+    const btn = document.createElement('button');
+    btn.innerText = "➡️ Next Step";
+    btn.onclick = () => nextPage(7);
+    document.getElementById('page6').appendChild(btn);
+}
+
+/* Rain Logic */
+let rainInterval;
+function startRain() {
+    const container = document.getElementById('rainContainer');
+    rainInterval = setInterval(() => {
+        const drop = document.createElement('div');
+        drop.style.position = 'absolute';
+        drop.style.width = '1px';
+        drop.style.height = '40px';
+        drop.style.background = 'white';
+        drop.style.left = Math.random() * 100 + '%';
+        drop.style.top = '-50px';
+        drop.style.animation = `fallRain ${Math.random() * 0.5 + 0.5}s linear infinite`;
+        container.appendChild(drop);
+        setTimeout(() => drop.remove(), 1000);
+    }, 50);
+}
+function stopRain() { clearInterval(rainInterval); }
+function resolveStorm() {
+    stopRain();
+    document.getElementById('stormContent').style.display = 'none';
+    document.getElementById('umbrellaSection').style.display = 'block';
+    document.getElementById('page7').style.background = "linear-gradient(135deg, #ffecd2, #fcb69f)";
+}
+
+/* Snake Game - MODIFIED FOR FIX */
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+const box = 14; 
+let snake, direction, score, gameLoop, item;
+
+function setDir(d) { direction = d; }
+
+function startGame() {
+    document.getElementById("instructionPage").style.display = "none";
+    document.getElementById("gameContainer").style.display = "flex";
+    document.getElementById("toGrowthBtn").style.display = "none"; // Hide button at start
+    snake = [{x: 10 * box, y: 10 * box}];
+    direction = null;
+    score = 0;
+    document.getElementById("scoreDisplay").innerText = "Score: 0";
+    item = { x: Math.floor(Math.random() * 19) * box, y: Math.floor(Math.random() * 19) * box, emoji: "💖" };
+    if(gameLoop) clearInterval(gameLoop);
+    gameLoop = setInterval(drawGame, 150);
+}
+
+function drawGame() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
+    ctx.fillRect(0, 0, 280, 280);
+    for (let i = 0; i < snake.length; i++) {
+        ctx.fillStyle = (i === 0) ? "#ff0066" : "#ff99cc";
+        ctx.fillRect(snake[i].x, snake[i].y, box, box);
+    }
+    ctx.font = "14px serif";
+    ctx.fillText(item.emoji, item.x, item.y + 11);
+
+    let snakeX = snake[0].x;
+    let snakeY = snake[0].y;
+    if (direction === "LEFT") snakeX -= box;
+    if (direction === "UP") snakeY -= box;
+    if (direction === "RIGHT") snakeX += box;
+    if (direction === "DOWN") snakeY += box;
+
+    if (snakeX === item.x && snakeY === item.y) {
+        score++;
+        document.getElementById("scoreDisplay").innerText = "Score: " + score;
+        item = { x: Math.floor(Math.random() * 19) * box, y: Math.floor(Math.random() * 19) * box, emoji: "💖" };
+    } else { if(direction) snake.pop(); }
+
+    let newHead = { x: snakeX, y: snakeY };
+    
+    // Check Failure
+    if (direction && (snakeX < 0 || snakeY < 0 || snakeX >= 280 || snakeY >= 280 || collision(newHead, snake))) {
+        clearInterval(gameLoop);
+        document.getElementById("gameMessage").style.display = "block";
+        document.getElementById("gameMessage").innerHTML = "💔 Love is hard sometimes!<br>But we keep growing.";
+        document.getElementById("toGrowthBtn").style.display = "block"; // SHOW BUTTON ON FAILURE
+        return;
+    }
+    
+    // Win Condition
+    if (score >= 3) {
+        document.getElementById("toGrowthBtn").style.display = "block";
+    }
+
+    if(direction) snake.unshift(newHead);
+}
+function collision(head, array) {
+    for (let i = 0; i < array.length; i++) { if (head.x === array[i].x && head.y === array[i].y) return true; }
+    return false;
+}
+
+/* Growth Logic */
+let stage = 0;
+const plantStages = ['🌱', '🌿', '🌸', '🌳', '🌳💕'];
+const promises = ['', '🌿 "I promise honesty."', '🌸 "I promise effort."', '🌳 "I promise growth."', ''];
+document.getElementById('waterBtn').addEventListener('click', () => {
+    if (stage >= 4) return;
+    stage++;
+    const plantEl = document.getElementById('plant');
+    plantEl.innerHTML = plantStages[stage];
+    plantEl.className = `plant stage-${stage}`;
+    if (promises[stage]) {
+        const p = document.createElement('div');
+        p.className = 'promise show';
+        p.innerHTML = promises[stage];
+        document.getElementById('promiseContainer').appendChild(p);
+    }
+    if (stage === 4) {
+        document.getElementById('waterBtn').style.display = 'none';
+        document.getElementById('finalMsg2').classList.add('show');
+        const b = document.createElement('button');
+        b.innerText = "📜 Sign Forever Contract";
+        b.onclick = () => nextPage(11);
+        document.querySelector('.growth-container').appendChild(b);
+    }
+});
+
+/* Contract Logic */
+function signContract(){
+  const name = document.getElementById("nameInput").value;
+  if(!name) { alert("Please sign!"); return; }
+  document.getElementById("signature").innerHTML = `Signed By: 💌 ${name}`;
+  document.getElementById("signature").style.opacity = "1";
+  document.getElementById("finalSealBtn").style.display = 'block';
+}
+
+/* Typing Logic */
+const lines = ["I don’t promise perfection.","I don’t promise no fights.","I don’t promise easy days.","","I promise you won’t face anything alone."];
+let lineIdx = 0, charIdx = 0, currentText = "";
+function startTypingCode2() {
+    lineIdx = 0; charIdx = 0; currentText = "";
+    document.getElementById("typedText").innerHTML = "";
+    typeLineAlways();
+}
+function typeLineAlways(){
+  if(lineIdx < lines.length){
+    if(charIdx < lines[lineIdx].length){
+      currentText += lines[lineIdx].charAt(charIdx);
+      document.getElementById("typedText").innerHTML = currentText;
+      charIdx++;
+      setTimeout(typeLineAlways, 50);
+    } else {
+      currentText += "<br>";
+      lineIdx++; charIdx = 0;
+      setTimeout(typeLineAlways, 700);
+    }
+  } else {
+    document.getElementById("sealBtn2").style.display = "inline-block";
+  }
+}
+function sealPromiseFinal(){
+  document.getElementById("bigHeart").style.display = "block";
+  document.getElementById("finalMsgAlways").style.opacity = "1";
+}
+
+/* Utils */
+function createHearts() {
+    for (let i = 0; i < 10; i++) {
+        const h = document.createElement("div");
+        h.innerHTML = "💖";
+        h.style.position = "fixed";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.bottom = "-20px";
+        h.style.animation = `fall ${3+Math.random()*2}s linear forwards`;
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 3000);
+    }
+}
+function revealMidnightPromise(idx, el) {
+    const ps = ["⭐ I promise to listen.", "⭐ I promise to choose you.", "⭐ I promise be better everyday."];
+    el.style.color = "gold";
+    document.getElementById('midnightDisplay').innerText = ps[idx];
+    document.getElementById('finalMessage').style.opacity = "1";
+    document.getElementById('gameTransition').style.display = "block";
+}
+function initMidnightStars() {
+    for(let i=0; i<30; i++) {
+        let s = document.createElement("div");
+        s.style.position = "absolute";
+        s.style.width = "2px"; s.style.height = "2px"; s.style.background = "white";
+        s.style.top = Math.random() * 100 + "vh";
+        s.style.left = Math.random() * 100 + "vw";
+        document.getElementById('page8').appendChild(s);
+    }
+}
+function startCode2Emojis() {
+    setInterval(() => {
+        const e = document.createElement("div");
+        e.innerText = "💖";
+        e.style.position = "absolute";
+        e.style.left = Math.random()*100 + "vw"; e.style.top = "-20px";
+        e.style.animation = `fall ${5+Math.random()*5}s linear forwards`;
+        document.body.appendChild(e);
+        setTimeout(()=>e.remove(), 6000);
+    }, 1000);
+}
+</script>
+
+<style>
+@keyframes fallRain { to { transform: translateY(100vh); } }
+</style>
+</body>
+</html>
